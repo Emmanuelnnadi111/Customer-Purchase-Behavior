@@ -56,10 +56,7 @@ export default function DashboardPage() {
             <TabsContent value="analysis">
               <PurchaseAnalysisTab
                 documentation={documentation}
-                onAnalysisComplete={(result) => {
-                  setAnalysisResult(result);
-                  setActiveTab('report');
-                }}
+                onAnalysisComplete={setAnalysisResult}
                 isAnalyzing={isAnalyzing}
                 setIsAnalyzing={setIsAnalyzing}
                 analysisResult={analysisResult}

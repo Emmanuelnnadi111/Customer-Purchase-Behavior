@@ -29,7 +29,7 @@ export default function PurchaseAnalysisTab({ documentation, onAnalysisComplete,
       onAnalysisComplete(result.data);
       toast({
         title: "Analysis Complete",
-        description: "View the generated report in the 'Automated Report' tab.",
+        description: "The analysis has been successfully generated.",
       });
     } else {
       toast({
@@ -72,10 +72,25 @@ export default function PurchaseAnalysisTab({ documentation, onAnalysisComplete,
     
     if (analysisResult) {
       return (
-        <div className="text-center text-muted-foreground p-8 border border-dashed rounded-lg bg-green-500/10 border-green-500/50">
-            <Lightbulb className="mx-auto h-12 w-12 mb-4 text-green-500" />
-            <h3 className="text-lg font-semibold text-foreground">Analysis Complete</h3>
-            <p>Your document has been analyzed. Check the "Automated Report" tab for detailed insights.</p>
+        <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+                <CardHeader className="flex flex-row items-center gap-3">
+                    <Bot className="h-6 w-6 text-primary" />
+                    <CardTitle>AI Analysis</CardTitle>
+                </CardHeader>
+                <CardContent className="whitespace-pre-wrap text-sm">
+                    {analysisResult.analysis}
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center gap-3">
+                    <TrendingUp className="h-6 w-6 text-primary" />
+                    <CardTitle>Strategic Suggestions</CardTitle>
+                </CardHeader>
+                <CardContent className="whitespace-pre-wrap text-sm">
+                    {analysisResult.suggestions}
+                </CardContent>
+            </Card>
         </div>
       );
     }
