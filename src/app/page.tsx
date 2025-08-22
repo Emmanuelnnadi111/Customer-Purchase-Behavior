@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import FileUploader from '@/components/file-uploader';
@@ -9,17 +9,45 @@ import RecommendationTab from '@/components/recommendation-tab';
 import ReportTab from '@/components/report-tab';
 import SalesTrendsTab from '@/components/sales-trends-tab';
 import type { AnalyzePurchaseBehaviorOutput } from '@/ai/schemas/analyze-purchase-behavior';
+import { runAnalysis } from './actions';
+import { useToast } from '@/hooks/use-toast';
 
 export default function DashboardPage() {
   const [documentation, setDocumentation] = useState<{ content: string; name: string; dataUri: string } | null>(null);
   const [analysisResult, setAnalysisResult] = useState<AnalyzePurchaseBehaviorOutput | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [activeTab, setActiveTab] = useState('analysis');
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (documentation) {
+      const performAnalysis = async () => {
+        setIsAnalyzing(true);
+        setAnalysisResult(null);
+        setActiveTab('analysis');
+        const result = await runAnalysis(documentation.dataUri);
+        setIsAnalyzing(false);
+
+        if (result.success && result.data) {
+          setAnalysisResult(result.data);
+          toast({
+            title: 'Analysis Complete',
+            description: 'The analysis has been successfully generated.',
+          });
+        } else {
+          toast({
+            title: 'Analysis Failed',
+            description: result.error,
+            variant: 'destructive',
+          });
+        }
+      };
+      performAnalysis();
+    }
+  }, [documentation, toast]);
 
   const handleFileUploaded = (file: { content: string; name: string; dataUri: string }) => {
     setDocumentation(file);
-    setAnalysisResult(null); // Reset previous results
-    setActiveTab('analysis'); // Switch to analysis tab on new upload
   };
 
   return (
@@ -56,9 +84,7 @@ export default function DashboardPage() {
             <TabsContent value="analysis">
               <PurchaseAnalysisTab
                 documentation={documentation}
-                onAnalysisComplete={setAnalysisResult}
                 isAnalyzing={isAnalyzing}
-                setIsAnalyzing={setIsAnalyzing}
                 analysisResult={analysisResult}
               />
             </TabsContent>
