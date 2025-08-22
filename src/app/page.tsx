@@ -20,7 +20,7 @@ export default function DashboardPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (documentation) {
+    if (documentation && !documentation.name.endsWith('.csv')) {
       const performAnalysis = async () => {
         setIsAnalyzing(true);
         setAnalysisResult(null);
@@ -48,6 +48,12 @@ export default function DashboardPage() {
 
   const handleFileUploaded = (file: { content: string; name: string; dataUri: string }) => {
     setDocumentation(file);
+    setAnalysisResult(null);
+    if(file.name.endsWith('.csv')){
+      setActiveTab('sales-trends');
+    } else {
+      setActiveTab('analysis');
+    }
   };
 
   return (
@@ -65,7 +71,7 @@ export default function DashboardPage() {
             <CardHeader>
               <CardTitle>1. Import Documentation</CardTitle>
               <CardDescription>
-                Upload your sales or technical documentation. The system will analyze it to provide insights and recommendations.
+                Upload your sales or technical documentation (TXT, MD, etc.) or a CSV file with sales data. The system will analyze it to provide insights.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -75,8 +81,8 @@ export default function DashboardPage() {
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="no-print grid w-full grid-cols-4">
-              <TabsTrigger value="analysis" disabled={!documentation}>Purchase Analysis</TabsTrigger>
-              <TabsTrigger value="recommendations" disabled={!documentation}>Recommendations</TabsTrigger>
+              <TabsTrigger value="analysis" disabled={!documentation || (documentation.name.endsWith('.csv'))}>Purchase Analysis</TabsTrigger>
+              <TabsTrigger value="recommendations" disabled={!documentation || (documentation.name.endsWith('.csv'))}>Recommendations</TabsTrigger>
               <TabsTrigger value="sales-trends" disabled={!documentation || !documentation.name.endsWith('.csv')}>Sales Trends</TabsTrigger>
               <TabsTrigger value="report" disabled={!analysisResult}>Automated Report</TabsTrigger>
             </TabsList>

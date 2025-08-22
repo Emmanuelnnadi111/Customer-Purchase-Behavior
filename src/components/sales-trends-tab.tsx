@@ -132,7 +132,7 @@ export default function SalesTrendsTab({ documentation }: SalesTrendsTabProps) {
                   Please ensure your CSV has 'date' and 'amount' columns.
                 </CardDescription>
             </div>
-            <Button onClick={handleAnalyze} disabled={!documentation || isLoading} className="w-full md:w-auto">
+            <Button onClick={handleAnalyze} disabled={!documentation || !documentation.name.endsWith('.csv') || isLoading} className="w-full md:w-auto">
               {isLoading ? "Analyzing..." : "Analyze Sales Trends"}
             </Button>
         </div>
