@@ -5,9 +5,6 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'Insightful Retail Guide',
   description: 'AI-powered assistant for customer behavior analysis',
-  icons: {
-    icon: [],
-  },
 };
 
 export default function RootLayout({
