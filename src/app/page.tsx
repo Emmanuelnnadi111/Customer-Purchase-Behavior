@@ -53,7 +53,7 @@ export default function DashboardPage() {
               <TabsTrigger value="report" disabled={!analysisResult}>Automated Report</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="analysis" className={activeTab !== 'analysis' ? 'no-print' : ''}>
+            <TabsContent value="analysis">
               <PurchaseAnalysisTab
                 documentation={documentation}
                 onAnalysisComplete={(result) => {
@@ -66,15 +66,15 @@ export default function DashboardPage() {
               />
             </TabsContent>
             
-            <TabsContent value="recommendations" className={activeTab !== 'recommendations' ? 'no-print' : ''}>
+            <TabsContent value="recommendations">
               <RecommendationTab documentation={documentation} />
             </TabsContent>
 
-            <TabsContent value="sales-trends" className={activeTab !== 'sales-trends' ? 'no-print' : ''}>
+            <TabsContent value="sales-trends">
               <SalesTrendsTab documentation={documentation} />
             </TabsContent>
             
-            <TabsContent value="report" className={activeTab !== 'report' ? 'no-print' : ''}>
+            <TabsContent value="report">
                 <ReportTab analysisResult={analysisResult} documentation={documentation} />
             </TabsContent>
           </Tabs>
