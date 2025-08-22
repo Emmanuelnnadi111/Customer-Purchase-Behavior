@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Lightbulb, Bot, TrendingUp } from "lucide-react";
 import { runAnalysis } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import type { AnalyzePurchaseBehaviorOutput } from "@/ai/flows/analyze-purchase-behavior";
+import type { AnalyzePurchaseBehaviorOutput } from "@/ai/schemas/analyze-purchase-behavior";
 import { Skeleton } from "./ui/skeleton";
 
 interface PurchaseAnalysisTabProps {

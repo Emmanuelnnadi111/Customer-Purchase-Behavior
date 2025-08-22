@@ -7,7 +7,8 @@ import FileUploader from '@/components/file-uploader';
 import PurchaseAnalysisTab from '@/components/purchase-analysis-tab';
 import RecommendationTab from '@/components/recommendation-tab';
 import ReportTab from '@/components/report-tab';
-import type { AnalyzePurchaseBehaviorOutput } from '@/ai/flows/analyze-purchase-behavior';
+import SalesTrendsTab from '@/components/sales-trends-tab';
+import type { AnalyzePurchaseBehaviorOutput } from '@/ai/schemas/analyze-purchase-behavior';
 
 export default function DashboardPage() {
   const [documentation, setDocumentation] = useState<{ content: string; name: string; dataUri: string } | null>(null);
@@ -45,9 +46,10 @@ export default function DashboardPage() {
           </Card>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="no-print grid w-full grid-cols-3">
+            <TabsList className="no-print grid w-full grid-cols-4">
               <TabsTrigger value="analysis" disabled={!documentation}>Purchase Analysis</TabsTrigger>
               <TabsTrigger value="recommendations" disabled={!documentation}>Recommendations</TabsTrigger>
+              <TabsTrigger value="sales-trends" disabled={!documentation || !documentation.name.endsWith('.csv')}>Sales Trends</TabsTrigger>
               <TabsTrigger value="report" disabled={!analysisResult}>Automated Report</TabsTrigger>
             </TabsList>
             
@@ -66,6 +68,10 @@ export default function DashboardPage() {
             
             <TabsContent value="recommendations" className={activeTab !== 'recommendations' ? 'no-print' : ''}>
               <RecommendationTab documentation={documentation} />
+            </TabsContent>
+
+            <TabsContent value="sales-trends" className={activeTab !== 'sales-trends' ? 'no-print' : ''}>
+              <SalesTrendsTab documentation={documentation} />
             </TabsContent>
             
             <TabsContent value="report" className={activeTab !== 'report' ? 'no-print' : ''}>

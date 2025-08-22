@@ -56,6 +56,7 @@ export default function FileUploader({ onFileUploaded, uploadedFileName }: FileU
       'application/pdf': ['.pdf'],
       'application/msword': ['.doc'],
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+      'text/csv': ['.csv'],
     }
   });
 
@@ -91,7 +92,7 @@ export default function FileUploader({ onFileUploaded, uploadedFileName }: FileU
       ) : (
         <div>
           <p className="font-semibold">Drag & drop a document here, or click to select</p>
-          <p className="text-sm text-muted-foreground">Supported formats: TXT, MD, PDF, DOCX, etc.</p>
+          <p className="text-sm text-muted-foreground">Supported formats: TXT, MD, PDF, DOCX, CSV, etc.</p>
         </div>
       )}
     </div>

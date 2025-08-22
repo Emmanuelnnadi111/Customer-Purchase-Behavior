@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Bot, TrendingUp, Download } from "lucide-react";
-import type { AnalyzePurchaseBehaviorOutput } from "@/ai/flows/analyze-purchase-behavior";
+import type { AnalyzePurchaseBehaviorOutput } from "@/ai/schemas/analyze-purchase-behavior";
 
 interface ReportTabProps {
     analysisResult: AnalyzePurchaseBehaviorOutput | null;
